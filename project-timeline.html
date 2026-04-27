@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Development Schedule</title>
+<script src="project-timeline.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ══════════════════════════════════════════════════════
+     THEME VARIABLES  (default = Violet)
+  ══════════════════════════════════════════════════════ */
+  :root {
+    --accent:       #5B3FA6;
+    --accent2:      #28B5C5;
+    --accent3:      #3BBF80;
+    --accent4:      #7BC142;
+    --bg-page:      #ffffff;
+    --bg-title:     #ffffff;
+    --text-title:   #1a1a2e;
+    --text-body:    #1a1a2e;
+    --rule-color:   #5B3FA6;
+    --tbl-border:   #bfc2c6;
+    --tbl-head-bg:  #d6e4f0;
+    --tbl-head-clr: #1a1a2e;
+    --tbl-odd:      #ffffff;
+    --tbl-even:     #f2f7fb;
+    --tbl-hover:    #cde4f5;
+    --tbl-sep:      #e8eaf0;
+    --input-focus:  #fffbcc;
+    --focus-ring:   #217346;
+    --eff-bg:       #eaf4fb;
+    --eff-clr:      #1a4d6e;
+    --end-bg:       #f5f5f5;
+    --end-clr:      #555;
+    --dur-clr:      #1a4d1a;
+    --chip-bg:      #f5f6fa;
+    --chip-border:  #d0d5e8;
+    --chip-clr:     #666;
+    --chip-act-bg:  #edf5fd;
+    --chip-act-bdr: #2980b9;
+    --chip-act-clr: #2475a8;
+  }
+
+  /* ── Ocean Blue ── */
+  [data-theme="ocean"] {
+    --accent:       #0057a8;
+    --accent2:      #00b4d8;
+    --accent3:      #06d6a0;
+    --accent4:      #118ab2;
+    --bg-page:      #f0f6fc;
+    --bg-title:     #f0f6fc;
+    --text-title:   #003566;
+    --text-body:    #002855;
+    --rule-color:   #0057a8;
+    --tbl-border:   #b0cce4;
+    --tbl-head-bg:  #0057a8;
+    --tbl-head-clr: #ffffff;
+    --tbl-odd:      #ffffff;
+    --tbl-even:     #e8f2fb;
+    --tbl-hover:    #b8d9f5;
+    --tbl-sep:      #c8dff0;
+    --input-focus:  #fff9cc;
+    --focus-ring:   #0057a8;
+    --eff-bg:       #d6eef9;
+    --eff-clr:      #004080;
+    --end-bg:       #eaf3fb;
+    --end-clr:      #336699;
+    --dur-clr:      #005a2c;
+    --chip-bg:      #e4f0fa;
+    --chip-border:  #9ec5e4;
+    --chip-clr:     #0057a8;
+    --chip-act-bg:  #cce3f7;
+    --chip-act-bdr: #0057a8;
+    --chip-act-clr: #003f7d;
+  }
+
+  /* ── Slate Dark ── */
+  [data-theme="slate"] {
+    --accent:       #7c8cf8;
+    --accent2:      #38bdf8;
+    --accent3:      #34d399;
+    --accent4:      #a3e635;
+    --bg-page:      #0f172a;
+    --bg-title:     #0f172a;
+    --text-title:   #e2e8f0;
+    --text-body:    #cbd5e1;
+    --rule-color:   #7c8cf8;
+    --tbl-border:   #334155;
+    --tbl-head-bg:  #1e293b;
+    --tbl-head-clr: #94a3b8;
+    --tbl-odd:      #1e293b;
+    --tbl-even:     #162032;
+    --tbl-hover:    #273549;
+    --tbl-sep:      #1e293b;
+    --input-focus:  #1e3a2a;
+    --focus-ring:   #34d399;
+    --eff-bg:       #1a2f45;
+    --eff-clr:      #7dd3fc;
+    --end-bg:       #1a2234;
+    --end-clr:      #94a3b8;
+    --dur-clr:      #6ee7b7;
+    --chip-bg:      #1e293b;
+    --chip-border:  #334155;
+    --chip-clr:     #94a3b8;
+    --chip-act-bg:  #1e3a50;
+    --chip-act-bdr: #38bdf8;
+    --chip-act-clr: #38bdf8;
+  }
+
+  /* ── Executive Grey ── */
+  [data-theme="executive"] {
+    --accent:       #2c3e50;
+    --accent2:      #7f8c8d;
+    --accent3:      #27ae60;
+    --accent4:      #f39c12;
+    --bg-page:      #fafafa;
+    --bg-title:     #fafafa;
+    --text-title:   #2c3e50;
+    --text-body:    #34495e;
+    --rule-color:   #2c3e50;
+    --tbl-border:   #bdc3c7;
+    --tbl-head-bg:  #2c3e50;
+    --tbl-head-clr: #ecf0f1;
+    --tbl-odd:      #ffffff;
+    --tbl-even:     #f4f6f7;
+    --tbl-hover:    #d5dde5;
+    --tbl-sep:      #dce3e8;
+    --input-focus:  #fef9e7;
+    --focus-ring:   #2c3e50;
+    --eff-bg:       #eaf0fb;
+    --eff-clr:      #1a3a5c;
+    --end-bg:       #f0f0f0;
+    --end-clr:      #555;
+    --dur-clr:      #1a5c2c;
+    --chip-bg:      #ecf0f1;
+    --chip-border:  #bdc3c7;
+    --chip-clr:     #2c3e50;
+    --chip-act-bg:  #d5e8d4;
+    --chip-act-bdr: #27ae60;
+    --chip-act-clr: #1e8449;
+  }
+
+  /* ── Warm Amber ── */
+  [data-theme="amber"] {
+    --accent:       #b45309;
+    --accent2:      #d97706;
+    --accent3:      #059669;
+    --accent4:      #7c3aed;
+    --bg-page:      #fffbf2;
+    --bg-title:     #fffbf2;
+    --text-title:   #451a03;
+    --text-body:    #78350f;
+    --rule-color:   #b45309;
+    --tbl-border:   #e8c99a;
+    --tbl-head-bg:  #fde68a;
+    --tbl-head-clr: #451a03;
+    --tbl-odd:      #ffffff;
+    --tbl-even:     #fef3c7;
+    --tbl-hover:    #fde68a;
+    --tbl-sep:      #fcd9a0;
+    --input-focus:  #fffbcc;
+    --focus-ring:   #b45309;
+    --eff-bg:       #fef3c7;
+    --eff-clr:      #92400e;
+    --end-bg:       #fef9ec;
+    --end-clr:      #b45309;
+    --dur-clr:      #065f46;
+    --chip-bg:      #fef3c7;
+    --chip-border:  #f59e0b;
+    --chip-clr:     #92400e;
+    --chip-act-bg:  #fde68a;
+    --chip-act-bdr: #d97706;
+    --chip-act-clr: #78350f;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-page);
+    padding: 44px 52px 52px;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .page {
+    background: var(--bg-title);
+  }
+
+  /* ── Title ── */
+  .title-block { margin-bottom: 32px; }
+  .title-block h1 {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--text-title);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .title-rule {
+    width: 68px;
+    height: 4px;
+    background: var(--rule-color);
+    margin-top: 8px;
+    border-radius: 2px;
+  }
+
+  /* ── Timeline SVG wrapper ── */
+  .timeline-wrap { width: 100%; }
+  .timeline-wrap svg { display: block; width: 100%; overflow: visible; }
+
+  /* ── Tooltip ── */
+  #tt {
+    display: none;
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    background: #1a1a2e;
+    color: #e8eaf0;
+    border: 1px solid #3a3f60;
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-width: 180px;
+    max-width: 280px;
+    box-shadow: 0 6px 24px #0005;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+  #tt .tt-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    color: #fff;
+    border-bottom: 1px solid #2d3252;
+    padding-bottom: 5px;
+  }
+  #tt .tt-row { display: flex; gap: 6px; margin-top: 3px; }
+  #tt .tt-key { color: #7a8ab0; white-space: nowrap; min-width: 52px; }
+  #tt .tt-val { color: #c8d4f0; }
+
+  /* ── Editable Table (Excel-like) ── */
+  #tbl-wrap {
+    margin-top: 48px;
+    border-top: 2px solid var(--tbl-sep);
+    padding-top: 24px;
+  }
+  .tbl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tbl-header h2 {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-title);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .tbl-header .tbl-hint {
+    font-size: 0.72rem;
+    color: #aaa;
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    background: #217346;
+    color: #fff;
+    border: 1px solid #1a5c38;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-add:hover { background: #185c34; }
+  .btn-add svg { width: 12px; height: 12px; fill: #fff; }
+  .btn-export {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    background: #fff;
+    color: #217346;
+    border: 1px solid #217346;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-export:hover { background: #e8f5ee; }
+  .btn-export svg { width: 13px; height: 13px; }
+  .tbl-scroll { overflow-x: auto; }
+  #data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    border: 1px solid var(--tbl-border);
+  }
+  #data-table thead tr { background: var(--tbl-head-bg); }
+  #data-table th {
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--tbl-head-clr);
+    font-size: 0.78rem;
+    white-space: nowrap;
+    border: 1px solid var(--tbl-border);
+    background: var(--tbl-head-bg);
+  }
+  #data-table tbody tr:nth-child(even) { background: var(--tbl-even); }
+  #data-table tbody tr:nth-child(odd)  { background: var(--tbl-odd); }
+  #data-table tbody tr:hover { background: var(--tbl-hover); }
+  #data-table td {
+    padding: 0;
+    vertical-align: middle;
+    border: 1px solid var(--tbl-border);
+  }
+  #data-table td:first-child { width: 100px; }
+  #data-table td:last-child  { width: 32px; text-align: center; padding: 0 4px; }
+  #data-table input[type="text"],
+  #data-table input[type="date"] {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 0.82rem;
+    font-family: inherit;
+    color: var(--text-body);
+    padding: 5px 8px;
+    outline: none;
+  }
+  #data-table input:focus  { background: var(--input-focus); outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  /* type select */
+  #data-table select.f-type {
+    width: 100%;
+    appearance: auto;
+    -webkit-appearance: auto;
+    border: none;
+    background: transparent;
+    font-size: 0.8rem;
+    font-family: inherit;
+    font-weight: 600;
+    padding: 5px 6px;
+    cursor: pointer;
+    outline: none;
+    color: var(--text-body);
+  }
+  #data-table select.f-type:focus { background: var(--input-focus); outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  #data-table select.f-dep {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 0.82rem;
+    font-family: inherit;
+    color: var(--text-body);
+    padding: 5px 6px;
+    outline: none;
+    cursor: pointer;
+  }
+  #data-table select.f-dep:focus { background: var(--input-focus); outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  #data-table select.f-type.t-major     { color: #c07000; }
+  #data-table select.f-type.t-minor     { color: #2475a8; }
+  /* delete button */
+  .btn-del {
+    width: 22px; height: 22px;
+    border: none;
+    background: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    color: #999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s, color 0.12s;
+    padding: 0;
+  }
+  .btn-del:hover { background: #fde8e8; color: #e74c3c; }
+  .btn-del svg { width: 13px; height: 13px; }
+  .f-dur {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--dur-clr);
+    text-align: center;
+    padding: 5px 4px;
+    outline: none;
+  }
+  .f-dur:focus { background: var(--input-focus); outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .f-eff {
+    display: block;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--eff-clr);
+    font-weight: 600;
+    padding: 5px 4px;
+    background: var(--eff-bg);
+  }
+  .f-end {
+    display: block;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--end-clr);
+    padding: 5px 4px;
+    background: var(--end-bg);
+  }
+
+  /* ── Minor toggle chip ── */
+  .chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chip-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--chip-clr);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .chip-toggle .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #aaa;
+    transition: background 0.15s;
+  }
+  .chip-toggle.active {
+    background: var(--chip-act-bg);
+    border-color: var(--chip-act-bdr);
+    color: var(--chip-act-clr);
+  }
+  .chip-toggle.active .dot { background: var(--chip-act-bdr); }
+
+  /* ── Theme switcher ── */
+  .theme-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .theme-bar span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--chip-clr);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: 2px;
+  }
+  .theme-swatch {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+    outline: none;
+  }
+  .theme-swatch:hover   { transform: scale(1.18); }
+  .theme-swatch.active  { border-color: var(--text-title); transform: scale(1.18); }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="title-block">
+    <h1>Project Timeline</h1>
+    <div class="title-rule"></div>
+  </div>
+
+  <div class="theme-bar">
+    <span>Theme</span>
+    <button class="theme-swatch active" data-theme="" title="Violet" style="background:#5B3FA6"></button>
+    <button class="theme-swatch" data-theme="ocean"     title="Ocean Blue"    style="background:#0057a8"></button>
+    <button class="theme-swatch" data-theme="slate"     title="Slate Dark"    style="background:#7c8cf8"></button>
+    <button class="theme-swatch" data-theme="executive" title="Executive Grey" style="background:#2c3e50"></button>
+    <button class="theme-swatch" data-theme="amber"     title="Warm Amber"    style="background:#b45309"></button>
+  </div>
+
+  <div class="chart-controls">
+    <button class="chip-toggle" id="toggle-minor">
+      <span class="dot"></span> Show Minor
+    </button>
+  </div>
+
+  <div class="timeline-wrap">
+    <svg id="tl" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div id="tt"></div>
+
+  <div id="tbl-wrap">
+    <div class="tbl-header">
+      <h2>Milestone Data <span class="tbl-hint">— edit any field to update the chart</span></h2>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn-export" id="btn-import-csv">
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10v2h10v-2M7 9V1M4 4l3-3 3 3" stroke="#1a6fa8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Import CSV
+        </button>
+        <input type="file" id="csv-file-input" accept=".csv" style="display:none">
+        <button class="btn-export" id="btn-export-csv">
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10v2h10v-2M7 1v8M4 6l3 3 3-3" stroke="#217346" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Export CSV
+        </button>
+        <button class="btn-add" id="btn-add-row">
+          <svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          Add Milestone
+        </button>
+      </div>
+    </div>
+    <div class="tbl-scroll">
+      <table id="data-table">
+        <thead><tr>
+          <th>Type</th>
+          <th style="min-width:220px">Name</th>
+          <th style="min-width:130px">Start Date</th>
+          <th style="min-width:130px">Effective Date</th>
+          <th style="min-width:90px">Duration (days)</th>
+          <th style="min-width:130px">End Date</th>
+          <th style="min-width:170px">Dependency</th>
+          <th style="min-width:190px">Notes</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="tbl-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════════════
+function parseISO(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+function daysBetween(isoA, isoB) {
+  return Math.round((parseISO(isoB) - parseISO(isoA)) / 86400000);
+}
+function fmtDate(iso) {
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+function wrapText(label, maxChars) {
+  const words = label.split(" ");
+  const lines = [];
+  let cur = "";
+  words.forEach(w => {
+    if (cur && (cur + " " + w).length > maxChars) { lines.push(cur); cur = w; }
+    else cur = cur ? cur + " " + w : w;
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function escHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// ═══════════════════════════════════════════════════════════
+//  LAYOUT CONSTANTS (date-independent)
+// ═══════════════════════════════════════════════════════════
+const PALETTE = ["#5B3FA6","#28B5C5","#3BBF80","#7BC142","#E74C3C","#F39C12","#8E44AD","#2980B9"];
+let PX_DAY = 3.2;   // recalculated to fit container
+const PAD_L = 70, PAD_R = 90;
+const ARROW_H = 24, LH = 13, LEVEL_H = 44;
+const TODAY_ISO = new Date().toISOString().slice(0, 10);
+
+// ── Theme color cache (refreshed each render) ───────────────
+let TC = {};
+function refreshTC() {
+  const cs = getComputedStyle(document.documentElement);
+  const v  = p => cs.getPropertyValue(p).trim();
+  const bg = v('--bg-page') || '#ffffff';
+  // heuristic: dark theme if page bg starts with #0 or #1
+  const isDark = /^#[01]/.test(bg);
+  TC = {
+    accent:     v('--accent')      || '#5B3FA6',
+    accent2:    v('--accent2')     || '#28B5C5',
+    text:       v('--text-body')   || '#1a1a2e',
+    textDim:    isDark ? '#64748b' : '#999',
+    textYear:   isDark ? '#cbd5e1' : '#333',
+    dotBg:      bg,
+    border:     v('--tbl-border')  || '#bfc2c6',
+    today:      '#e74c3c',
+  };
+}
+
+// ── Dynamic layout (recomputed each render) ──────────────
+let D_MIN, D_MAX, SVG_W, SVG_H, ARROW_Y, ARROW_TOP, ARROW_BOT, BAR_END, ARROW_TIP;
+
+function recomputeLayout() {
+  const dates = GANTT_DATA.items
+    .filter(it => it.isMilestone && it.start)
+    .map(it => it.effective || it.start).sort();
+  if (!dates.length) return;
+  const dMin = parseISO(dates[0]);
+  const dMax = parseISO(dates[dates.length - 1]);
+  dMin.setDate(dMin.getDate() - 30);
+  dMax.setDate(dMax.getDate() + 30);
+  D_MIN = dMin.toISOString().slice(0, 10);
+  D_MAX = dMax.toISOString().slice(0, 10);
+  const totalDays = daysBetween(D_MIN, D_MAX);
+  // fit exactly to the container's current pixel width
+  const containerW = document.querySelector(".timeline-wrap").clientWidth || 1200;
+  PX_DAY    = (containerW - PAD_L - PAD_R) / totalDays;
+  SVG_W   = containerW;
+  BAR_END = SVG_W - PAD_R + 10;
+  ARROW_TIP = SVG_W - 10;
+}
+
+function dateX(iso) { return PAD_L + daysBetween(D_MIN, iso) * PX_DAY; }
+
+// ── Derived data (rebuilt each render) ──────────────────
+let milestoneGroups, majorGroups, minorItems, headerGroups;
+
+function typeClass(indent) {
+  if (indent === 0) return 't-milestone';
+  if (indent === 1) return 't-major';
+  return 't-minor';
+}
+function indentPx(indent) {
+  return [8, 24, 44][Math.min(indent, 2)];
+}
+
+function buildData() {
+  // Milestone (diamond): indent=0, isMilestone=true, not a group
+  const msRaw = GANTT_DATA.items
+    .filter(it => it.isMilestone && it.indent === 0 && !it.isGroup)
+    .sort((a, b) => (a.effective || a.start).localeCompare(b.effective || b.start));
+  const _ms = {};
+  milestoneGroups = [];
+  msRaw.forEach(it => {
+    const dk = it.effective || it.start;
+    if (!_ms[dk]) { _ms[dk] = { date: dk, items: [] }; milestoneGroups.push(_ms[dk]); }
+    _ms[dk].items.push(it);
+  });
+  milestoneGroups.forEach((g) => { g.side = "above"; });
+
+  // Major (large dot): indent=1
+  const majorRaw = GANTT_DATA.items
+    .filter(it => it.isMilestone && it.indent === 1)
+    .sort((a, b) => (a.effective || a.start).localeCompare(b.effective || b.start));
+  const _dm = {};
+  majorGroups = [];
+  majorRaw.forEach(it => {
+    const dk = it.effective || it.start;
+    if (!_dm[dk]) { _dm[dk] = { date: dk, items: [] }; majorGroups.push(_dm[dk]); }
+    _dm[dk].items.push(it);
+  });
+  majorGroups.forEach((g) => { g.side = "below"; });
+
+  // Minor (small dot): indent>=2
+  minorItems   = GANTT_DATA.items.filter(it => it.isMilestone && it.indent >= 2).sort((a,b) => (a.effective||a.start).localeCompare(b.effective||b.start));
+  headerGroups = GANTT_DATA.items.filter(it => it.isGroup && it.indent === 0);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SVG HELPERS
+// ═══════════════════════════════════════════════════════════
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+function txt(parent, str, x, y, opts = {}) {
+  const { fs = 11, fw = "normal", fill = TC.text || "#1a1a2e", anchor = "middle" } = opts;
+  const t = el("text", {
+    x, y,
+    "text-anchor": anchor,
+    "font-size": fs,
+    "font-family": "Segoe UI, Arial, sans-serif",
+    "font-weight": fw,
+    fill,
+  });
+  t.textContent = str;
+  parent.appendChild(t);
+  return t;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TOOLTIP
+// ═══════════════════════════════════════════════════════════
+const ttEl = document.getElementById("tt");
+
+function showTT(items, clientX, clientY) {
+  let html = "";
+  items.forEach((it, idx) => {
+    if (idx > 0) html += `<hr style="border:none;border-top:1px solid #2d3252;margin:6px 0">`;
+    html += `<div class="tt-title">${it.label}</div>`;
+    html += `<div class="tt-row"><span class="tt-key">Date</span><span class="tt-val">${fmtDate(it.start)}</span></div>`;
+    if (it.dep)   html += `<div class="tt-row"><span class="tt-key">Depends on</span><span class="tt-val">${it.dep}</span></div>`;
+    if (it.notes) html += `<div class="tt-row"><span class="tt-key">Notes</span><span class="tt-val">${it.notes}</span></div>`;
+  });
+  ttEl.innerHTML = html;
+  ttEl.style.display = "block";
+  moveTT(clientX, clientY);
+}
+function moveTT(clientX, clientY) {
+  const W = ttEl.offsetWidth, H = ttEl.offsetHeight;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let x = clientX + 14, y = clientY + 14;
+  if (x + W + 8 > vw) x = clientX - W - 14;
+  if (y + H + 8 > vh) y = clientY - H - 14;
+  ttEl.style.left = x + "px";
+  ttEl.style.top  = y + "px";
+}
+function hideTT() { ttEl.style.display = "none"; }
+
+// ── Anti-overlap level assignment ────────────────────────
+function assignLevels(groups) {
+  // groups sorted by x; returns level index per group
+  const levelEdge = []; // rightmost x pixel used at each level
+  return groups.map(g => {
+    const x  = dateX(g.date);
+    const lbl = g.items.length > 1
+      ? g.items[0].label + " +" + (g.items.length - 1)
+      : g.items[0].label;
+    const hw = Math.max(...wrapText(lbl, 16).map(l => l.length)) * 5.5 + 16;
+    let lvl = 0;
+    while (levelEdge[lvl] !== undefined && x - hw < levelEdge[lvl]) lvl++;
+    levelEdge[lvl] = x + hw;
+    return lvl;
+  });
+}
+
+let showMinor = false;
+
+// ═══════════════════════════════════════════════════════════
+//  RENDER CHART
+// ═══════════════════════════════════════════════════════════
+function render() {
+  refreshTC();
+  recomputeLayout();
+  buildData();
+
+  // ── Compute label levels → derive ARROW_Y and SVG_H ──
+  const msLevels  = assignLevels(milestoneGroups);
+  const majLevels = assignLevels(majorGroups);
+  const maxMsLvl  = msLevels.length  ? Math.max(...msLevels)  : 0;
+  const maxMajLvl = majLevels.length ? Math.max(...majLevels) : 0;
+  ARROW_Y   = (maxMsLvl + 1) * LEVEL_H + 50;
+  ARROW_TOP = ARROW_Y - ARROW_H / 2;
+  ARROW_BOT = ARROW_Y + ARROW_H / 2;
+  SVG_H     = ARROW_Y + (maxMajLvl + 1) * LEVEL_H + 65;
+
+  document.querySelector(".title-block h1").textContent =
+    (GANTT_DATA.title || "Project Timeline").toUpperCase();
+
+  const svg = document.getElementById("tl");
+  svg.setAttribute("viewBox", `0 0 ${SVG_W} ${SVG_H}`);
+  svg.setAttribute("width", SVG_W);
+  svg.setAttribute("height", SVG_H);
+  svg.innerHTML = "";
+
+  // ── Defs ──────────────────────────────────────────────
+  const defs = el("defs", {});
+  const grad = el("linearGradient", { id: "arrowGrad", x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
+  [["0%",PALETTE[0]],["30%",PALETTE[1]],["60%",PALETTE[2]],["100%",PALETTE[3]]].forEach(([o,c]) => {
+    grad.appendChild(el("stop", { offset: o, "stop-color": c }));
+  });
+  defs.appendChild(grad);
+  const filt = el("filter", { id: "ds", x: "-60%", y: "-60%", width: "220%", height: "220%" });
+  filt.appendChild(el("feDropShadow", { dx: "0", dy: "1", stdDeviation: "2", "flood-color": "#0003" }));
+  defs.appendChild(filt);
+  svg.appendChild(defs);
+
+  // ── Month tick marks & labels ──────────────────────────
+  const MNAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  let md = parseISO(D_MIN);
+  md = new Date(md.getFullYear(), md.getMonth() + 1, 1);
+  const mdEnd = parseISO(D_MAX);
+  while (md <= mdEnd) {
+    const iso = `${md.getFullYear()}-${String(md.getMonth()+1).padStart(2,'0')}-01`;
+    const x = dateX(iso);
+    svg.appendChild(el("line", { x1: x, y1: ARROW_TOP + 2, x2: x, y2: ARROW_BOT - 2,
+      stroke: "rgba(255,255,255,0.28)", "stroke-width": "1" }));
+    const isJan = md.getMonth() === 0;
+    const mlabel = isJan
+      ? `${MNAMES[md.getMonth()]} ${md.getFullYear()}`
+      : MNAMES[md.getMonth()];
+    txt(svg, mlabel, x, SVG_H - 6, {
+      fs: isJan ? 9 : 8, fw: isJan ? "700" : "normal",
+      fill: isJan ? TC.textYear : TC.textDim,
+    });
+    md = new Date(md.getFullYear(), md.getMonth() + 1, 1);
+  }
+
+  // ── Arrow bar ──────────────────────────────────────────
+  svg.appendChild(el("path", {
+    d: [`M${PAD_L},${ARROW_TOP}`, `L${BAR_END},${ARROW_TOP}`,
+        `L${ARROW_TIP},${ARROW_Y}`, `L${BAR_END},${ARROW_BOT}`,
+        `L${PAD_L},${ARROW_BOT}`, "Z"].join(" "),
+    fill: "url(#arrowGrad)",
+  }));
+
+  // ── Today line ────────────────────────────────────────
+  const todayX = dateX(TODAY_ISO);
+  if (todayX >= PAD_L && todayX <= BAR_END) {
+    svg.appendChild(el("line", {
+      x1: todayX, y1: ARROW_TOP - 14, x2: todayX, y2: ARROW_BOT + 14,
+      stroke: TC.today, "stroke-width": "2", opacity: "0.9",
+    }));
+    txt(svg, "Today", todayX, ARROW_TOP - 17, { fs: 8.5, fill: TC.today, fw: "700" });
+  }
+
+  // ── Minor dots (shown only when toggle is on) ───────────
+  if (showMinor) {
+    minorItems.forEach(it => {
+      const x = dateX(it.start);
+      const circ = el("circle", { cx: x, cy: ARROW_Y, r: 5,
+        fill: TC.dotBg, stroke: TC.textDim, "stroke-width": "1.5", cursor: "pointer" });
+      circ.addEventListener("mouseenter", e => showTT([it], e.clientX, e.clientY));
+      circ.addEventListener("mousemove",  e => moveTT(e.clientX, e.clientY));
+      circ.addEventListener("mouseleave", hideTT);
+      svg.appendChild(circ);
+    });
+  }
+
+  // ── Major connector stubs (always below) ─────────────
+  majorGroups.forEach(g => {
+    const x = dateX(g.date);
+    svg.appendChild(el("line", { x1: x, y1: ARROW_BOT + 3, x2: x, y2: ARROW_BOT + 22,
+      stroke: TC.textDim, "stroke-width": "1" }));
+  });
+
+  // ── Major dots (indent=1, below) ─────────────────────
+  majorGroups.forEach(g => {
+    const x = dateX(g.date);
+    const circ = el("circle", { cx: x, cy: ARROW_Y, r: 9,
+      fill: TC.dotBg, stroke: TC.border, "stroke-width": "2", filter: "url(#ds)", cursor: "pointer" });
+    circ.addEventListener("mouseenter", e => showTT(g.items, e.clientX, e.clientY));
+    circ.addEventListener("mousemove",  e => moveTT(e.clientX, e.clientY));
+    circ.addEventListener("mouseleave", hideTT);
+    svg.appendChild(circ);
+    svg.appendChild(el("circle", { cx: x, cy: ARROW_Y, r: 4,
+      fill: TC.accent2, "pointer-events": "none" }));
+  });
+
+  // ── Milestone connector stubs (always above) ─────────
+  milestoneGroups.forEach(g => {
+    const x = dateX(g.date);
+    svg.appendChild(el("line", { x1: x, y1: ARROW_TOP - 3, x2: x, y2: ARROW_TOP - 22,
+      stroke: TC.accent, "stroke-width": "1.5", opacity: "0.7" }));
+  });
+
+  // ── Milestone diamonds (indent=0, above) ─────────────
+  milestoneGroups.forEach(g => {
+    const x = dateX(g.date);
+    const s = 11;
+    const diamond = el("path", {
+      d: `M${x},${ARROW_Y - s} L${x + s},${ARROW_Y} L${x},${ARROW_Y + s} L${x - s},${ARROW_Y} Z`,
+      fill: TC.dotBg, stroke: TC.accent, "stroke-width": "2.5",
+      filter: "url(#ds)", cursor: "pointer",
+    });
+    diamond.addEventListener("mouseenter", e => showTT(g.items, e.clientX, e.clientY));
+    diamond.addEventListener("mousemove",  e => moveTT(e.clientX, e.clientY));
+    diamond.addEventListener("mouseleave", hideTT);
+    svg.appendChild(diamond);
+    const s2 = 4;
+    svg.appendChild(el("path", {
+      d: `M${x},${ARROW_Y - s2} L${x + s2},${ARROW_Y} L${x},${ARROW_Y + s2} L${x - s2},${ARROW_Y} Z`,
+      fill: TC.accent, "pointer-events": "none",
+    }));
+  });
+
+  // ── Milestone labels: above, level-staggered ─────────
+  milestoneGroups.forEach((g, gi) => {
+    const x   = dateX(g.date);
+    const lbl = g.items.length > 1 ? g.items[0].label + " +" + (g.items.length - 1) : g.items[0].label;
+    const lines = wrapText(lbl, 16);
+    const lvl  = msLevels[gi];
+    const dateY = ARROW_TOP - 26 - lvl * LEVEL_H;
+    const topY  = dateY - lines.length * LH;
+    lines.forEach((ln, li) => txt(svg, ln, x, topY + li * LH, { fs: 10.5, fw: "800" }));
+    txt(svg, fmtDate(g.date), x, dateY, { fs: 8.5, fill: TC.accent });
+  });
+
+  // ── Major labels: below, level-staggered ─────────────
+  majorGroups.forEach((g, gi) => {
+    const x   = dateX(g.date);
+    const lbl = g.items.length > 1 ? g.items[0].label + " +" + (g.items.length - 1) : g.items[0].label;
+    const lines = wrapText(lbl, 16);
+    const lvl   = majLevels[gi];
+    const startY = ARROW_BOT + 28 + lvl * LEVEL_H;
+    lines.forEach((ln, li) => txt(svg, ln, x, startY + li * LH, { fs: 10, fw: "600" }));
+    txt(svg, fmtDate(g.date), x, startY + lines.length * LH + 3, { fs: 8.5, fill: TC.textDim });
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  EDITABLE TABLE
+// ═══════════════════════════════════════════════════════════
+let _nextId = 1000;
+
+function addTableRow(it) {
+  const tbody = document.getElementById("tbl-body");
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>
+      <select class="f-type ${typeClass(it.indent)}">
+        <option value="0" ${it.indent === 0 ? 'selected' : ''}>Milestone</option>
+        <option value="1" ${it.indent === 1 ? 'selected' : ''}>Major</option>
+        <option value="2" ${it.indent >= 2 ? 'selected' : ''}>Minor</option>
+      </select>
+    </td>
+    <td style="padding-left:${indentPx(it.indent)}px"><input type="text" class="f-label" value="${escHtml(it.label)}"></td>
+    <td><input type="date" class="f-start" value="${it.start || ''}"></td>
+    <td style="text-align:center"><span class="f-eff">${it.effective || ''}</span></td>
+    <td style="text-align:center"><input type="number" class="f-dur" min="1" value="${it.start && it.end ? Math.max(1, Math.round((new Date(it.end) - new Date(it.start)) / 86400000) + 1) : 1}"></td>
+    <td style="text-align:center"><span class="f-end">${it.end || ''}</span></td>
+    <td><select class="f-dep"></select></td>
+    <td><input type="text" class="f-notes" value="${escHtml(it.notes || '')}"></td>
+    <td>
+      <button class="btn-del" title="Delete row">
+        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 4h10M5 4V2.5a.5.5 0 01.5-.5h3a.5.5 0 01.5.5V4M6 7v3M8 7v3M3 4l.8 7.2A1 1 0 004.8 12h4.4a1 1 0 001-.8L11 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+
+  const sel    = tr.querySelector(".f-type");
+  const fLabel = tr.querySelector(".f-label");
+  const fStart = tr.querySelector(".f-start");
+  const fEff   = tr.querySelector(".f-eff");
+  const fDur   = tr.querySelector(".f-dur");
+  const fEnd   = tr.querySelector(".f-end");
+  const fDep   = tr.querySelector(".f-dep");
+  const fNotes = tr.querySelector(".f-notes");
+  const btnDel = tr.querySelector(".btn-del");
+
+  // Populate dependency dropdown from all task labels
+  (function populateDep() {
+    const labels = GANTT_DATA.items
+      .filter(x => x !== it && x.label)
+      .map(x => x.label)
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .sort();
+    const none = document.createElement("option");
+    none.value = ""; none.textContent = "— none —";
+    fDep.appendChild(none);
+    labels.forEach(lbl => {
+      const opt = document.createElement("option");
+      opt.value = lbl;
+      opt.textContent = lbl;
+      if (lbl === it.dep) opt.selected = true;
+      fDep.appendChild(opt);
+    });
+  })();
+
+  function calcEffective() {
+    const depLabel = fDep.value;
+    if (depLabel) {
+      const depItem = GANTT_DATA.items.find(x => x.label === depLabel && x !== it);
+      if (depItem && depItem.end) {
+        it.effective = depItem.end;
+        fEff.textContent = depItem.end;
+        return;
+      }
+    }
+    it.effective = '';
+    fEff.textContent = '';
+  }
+
+  // initialise effective date on load
+  calcEffective();
+
+  function calcEnd() {
+    if (fStart.value && fDur.value && Number(fDur.value) >= 1) {
+      const s = new Date(fStart.value);
+      s.setDate(s.getDate() + Number(fDur.value) - 1);
+      it.end = s.toISOString().slice(0, 10);
+      fEnd.textContent = it.end;
+    } else {
+      fEnd.textContent = '';
+    }
+  }
+
+  function syncRow() {
+    it.indent = Number(sel.value);
+    it.label  = fLabel.value.trim() || it.label;
+    if (fStart.value) it.start = fStart.value;
+    it.dep    = fDep.value;
+    it.notes  = fNotes.value;
+    sel.className = `f-type ${typeClass(it.indent)}`;
+    fLabel.closest("td").style.paddingLeft = indentPx(it.indent) + "px";
+    calcEffective();
+    calcEnd();
+    render();
+  }
+
+  sel.addEventListener("change",    syncRow);
+  fLabel.addEventListener("change", syncRow);
+  fStart.addEventListener("change", syncRow);
+  fDur.addEventListener("change",   syncRow);
+  fDep.addEventListener("change",   syncRow);
+  fNotes.addEventListener("change", syncRow);
+
+  btnDel.addEventListener("click", () => {
+    const idx = GANTT_DATA.items.indexOf(it);
+    if (idx !== -1) GANTT_DATA.items.splice(idx, 1);
+    tr.remove();
+    render();
+  });
+}
+
+function buildTable() {
+  document.getElementById("tbl-body").innerHTML = "";
+  GANTT_DATA.items
+    .filter(it => it.isMilestone)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .forEach(it => addTableRow(it));
+}
+
+document.getElementById("btn-export-csv").addEventListener("click", () => {
+  const headers = ["Type", "Name", "Start Date", "Effective Date", "Duration (days)", "End Date", "Dependency", "Notes"];
+  const typeLabel = { 0: "Milestone", 1: "Major", 2: "Minor" };
+  const rows = GANTT_DATA.items
+    .filter(it => it.isMilestone)
+    .sort((a, b) => (a.effective || a.start).localeCompare(b.effective || b.start))
+    .map(it => {
+      const dur = it.start && it.end
+        ? Math.max(1, Math.round((new Date(it.end) - new Date(it.start)) / 86400000) + 1)
+        : '';
+      return [
+        typeLabel[it.indent] || 'Minor',
+        it.label,
+        it.start  || '',
+        it.effective || '',
+        dur,
+        it.end    || '',
+        it.dep    || '',
+        it.notes  || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+    });
+  const csv = [headers.map(h => `"${h}"`).join(','), ...rows].join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = (GANTT_DATA.title || 'milestones').replace(/[^a-z0-9_-]/gi, '_') + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+// ─── Import CSV ───────────────────────────────────────────
+document.getElementById("btn-import-csv").addEventListener("click", () => {
+  document.getElementById("csv-file-input").value = "";
+  document.getElementById("csv-file-input").click();
+});
+
+document.getElementById("csv-file-input").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const text = e.target.result;
+    const rows = parseCSVText(text);
+    if (rows.length < 2) { alert("CSV appears empty or has no data rows."); return; }
+    const headers = rows[0].map(h => h.trim().toLowerCase());
+    const col = h => headers.indexOf(h);
+    const iType  = col("type"),  iName  = col("name"),
+          iStart = col("start date"), iDur = col("duration (days)"),
+          iDep   = col("dependency"), iNotes = col("notes");
+    if (iName === -1 || iStart === -1) {
+      alert("CSV must have at least \"Name\" and \"Start Date\" columns."); return;
+    }
+    const indentOf = { milestone: 0, major: 1, minor: 2 };
+    const newItems = [];
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row.some(c => c.trim())) continue;
+      const label = (row[iName] || '').trim();
+      if (!label) continue;
+      const typeStr = iType !== -1 ? (row[iType] || '').trim().toLowerCase() : 'major';
+      const indent  = indentOf[typeStr] !== undefined ? indentOf[typeStr] : 1;
+      const start   = (row[iStart] || '').trim();
+      const durVal  = iDur !== -1 ? parseInt(row[iDur], 10) : 1;
+      const dur     = isNaN(durVal) || durVal < 1 ? 1 : durVal;
+      let end = start;
+      if (start) {
+        const s = new Date(start);
+        s.setDate(s.getDate() + dur - 1);
+        end = s.toISOString().slice(0, 10);
+      }
+      newItems.push({
+        id: _nextId++, indent, label,
+        start, end,
+        isGroup: false, isMilestone: true,
+        dep:   iDep   !== -1 ? (row[iDep]   || '').trim() : '',
+        notes: iNotes !== -1 ? (row[iNotes] || '').trim() : '',
+      });
+    }
+    if (!newItems.length) { alert("No valid rows found in CSV."); return; }
+    // Remove existing milestone items and replace with imported ones
+    GANTT_DATA.items = GANTT_DATA.items.filter(it => !it.isMilestone);
+    newItems.forEach(it => GANTT_DATA.items.push(it));
+    buildTable();
+    render();
+  };
+  reader.readAsText(file);
+});
+
+function parseCSVText(text) {
+  const rows = [];
+  let i = 0;
+  while (i < text.length) {
+    const row = [];
+    while (i < text.length && text[i] !== '\n') {
+      let cell = '';
+      if (text[i] === '"') {
+        i++;
+        while (i < text.length) {
+          if (text[i] === '"' && text[i+1] === '"') { cell += '"'; i += 2; }
+          else if (text[i] === '"') { i++; break; }
+          else { cell += text[i++]; }
+        }
+        if (text[i] === ',') i++;
+      } else {
+        while (i < text.length && text[i] !== ',' && text[i] !== '\n') cell += text[i++];
+        if (text[i] === ',') i++;
+      }
+      row.push(cell);
+    }
+    if (text[i] === '\n') i++;
+    rows.push(row);
+  }
+  return rows.filter(r => r.length > 0);
+}
+
+document.getElementById("btn-add-row").addEventListener("click", () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const newItem = {
+    id: _nextId++, indent: 1, label: "New Milestone",
+    start: today, end: today,
+    isGroup: false, isMilestone: true,
+    dep: "", notes: "",
+  };
+  GANTT_DATA.items.push(newItem);
+  addTableRow(newItem);
+  render();
+  document.getElementById("tbl-body").lastElementChild
+    ?.querySelector(".f-label")?.focus();
+});
+
+render();
+buildTable();
+window.addEventListener("resize", render);
+
+document.getElementById("toggle-minor").addEventListener("click", function() {
+  showMinor = !showMinor;
+  this.classList.toggle("active", showMinor);
+  render();
+});
+
+// ─── Theme switcher ───────────────────────────────────────
+const THEME_PALETTES = {
+  "":          ["#5B3FA6","#28B5C5","#3BBF80","#7BC142","#E74C3C","#F39C12","#8E44AD","#2980B9"],
+  "ocean":     ["#0057a8","#00b4d8","#06d6a0","#118ab2","#e63946","#f4a261","#457b9d","#1d3557"],
+  "slate":     ["#7c8cf8","#38bdf8","#34d399","#a3e635","#f87171","#fb923c","#a78bfa","#60a5fa"],
+  "executive": ["#2c3e50","#7f8c8d","#27ae60","#f39c12","#c0392b","#16a085","#8e44ad","#2980b9"],
+  "amber":     ["#b45309","#d97706","#059669","#7c3aed","#dc2626","#0284c7","#9333ea","#65a30d"],
+};
+
+document.querySelectorAll(".theme-swatch").forEach(btn => {
+  btn.addEventListener("click", function() {
+    const theme = this.dataset.theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll(".theme-swatch").forEach(b => b.classList.remove("active"));
+    this.classList.add("active");
+    // update chart palette
+    const pal = THEME_PALETTES[theme] || THEME_PALETTES[""];
+    pal.forEach((c, i) => { if (i < PALETTE.length) PALETTE[i] = c; });
+    render();
+  });
+});
+</script>
+</body>
+</html>
